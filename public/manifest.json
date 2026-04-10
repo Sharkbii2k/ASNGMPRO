@@ -1,0 +1,9 @@
+{
+  "name": "ASN Tool GM",
+  "short_name": "ASN GM",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#0f172a",
+  "start_url": "/",
+  "icons": []
+}

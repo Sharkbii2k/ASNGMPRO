@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASN Tool GM</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="back-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">⟵</button>
+      <h1>ASN Tool GM</h1>
+      <div class="topbar-glow"></div>
+    </header>
+
+    <main class="content">
+      <section id="tab-img" class="tab-panel active">
+        <div class="hero-card">
+          <p class="eyebrow">Thiên Công Ảnh Hóa</p>
+          <h2>PDF → IMG</h2>
+          <p>Render chuẩn A4 rõ nét, phân nhóm CPT / OP / GP và xuất ZIP.</p>
+        </div>
+        <div class="glass-card">
+          <label class="upload-box">
+            <input id="imgFiles" type="file" accept=".pdf" multiple />
+            <span>Chọn tối đa 50 file PDF</span>
+          </label>
+          <button class="primary-btn" onclick="handlePdfToImg()">Bắt đầu chuyển ảnh</button>
+          <div id="imgResult" class="result-box"></div>
+        </div>
+      </section>
+
+      <section id="tab-excel" class="tab-panel">
+        <div class="hero-card">
+          <p class="eyebrow">Huyền Pháp Kết Toán</p>
+          <h2>PDF → EXCEL</h2>
+          <p>Gộp mã trùng, tính packing, tách rõ 3 sheet CPT / OP / GP.</p>
+        </div>
+        <div class="glass-card">
+          <label class="upload-box">
+            <input id="excelFiles" type="file" accept=".pdf" multiple />
+            <span>Chọn tối đa 50 file PDF</span>
+          </label>
+          <button class="primary-btn" onclick="handlePdfToExcel()">Xuất Excel</button>
+          <div id="excelResult" class="result-box"></div>
+        </div>
+      </section>
+
+      <section id="tab-packing" class="tab-panel">
+        <div class="hero-card">
+          <p class="eyebrow">Linh Khố Quy Tắc</p>
+          <h2>Packing</h2>
+          <p>Quản lý mã đơn và mã đôi, hỗ trợ nhập tay hoặc import Excel.</p>
+        </div>
+
+        <div class="split-grid">
+          <div class="glass-card">
+            <div class="card-head">
+              <h3>Mã đơn</h3>
+              <div class="actions-inline">
+                <button class="ghost-btn" onclick="openSingleModal()">Add</button>
+                <label class="ghost-btn file-inline">
+                  Import Excel
+                  <input type="file" id="singleImport" accept=".xlsx,.xls" onchange="importSingleExcel(event)" />
+                </label>
+              </div>
+            </div>
+            <div class="table-wrap"><table id="singleTable"></table></div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-head">
+              <h3>Mã đôi</h3>
+              <div class="actions-inline">
+                <button class="ghost-btn" onclick="openPairModal()">Add</button>
+                <label class="ghost-btn file-inline">
+                  Import Excel
+                  <input type="file" id="pairImport" accept=".xlsx,.xls" onchange="importPairExcel(event)" />
+                </label>
+              </div>
+            </div>
+            <div class="table-wrap"><table id="pairTable"></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-history" class="tab-panel">
+        <div class="hero-card">
+          <p class="eyebrow">Thiên Cơ Ký Lục</p>
+          <h2>History</h2>
+          <p>Lưu lịch sử xử lý để tra cứu nhanh file đã tạo.</p>
+        </div>
+        <div class="glass-card">
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-tabs">
+      <button class="tab-btn active" data-tab="img">PDF → IMG</button>
+      <button class="tab-btn" data-tab="excel">PDF → EXCEL</button>
+      <button class="tab-btn" data-tab="packing">PACKING</button>
+      <button class="tab-btn" data-tab="history">HISTORY</button>
+    </nav>
+  </div>
+
+  <div id="singleModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Mã đơn</h3>
+      <input id="singleId" type="hidden" />
+      <input id="singleItem" placeholder="Item" />
+      <input id="singleRev" placeholder="Rev" />
+      <input id="singlePacking" placeholder="Packing" type="number" />
+      <div class="modal-actions">
+        <button class="ghost-btn" onclick="closeSingleModal()">Hủy</button>
+        <button class="primary-btn" onclick="submitSingle()">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pairModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Mã đôi</h3>
+      <input id="pairId" type="hidden" />
+      <input id="pairItem1" placeholder="Item 1" />
+      <input id="pairRev1" placeholder="Rev 1" />
+      <input id="pairItem2" placeholder="Item 2" />
+      <input id="pairRev2" placeholder="Rev 2" />
+      <input id="pairPacking" placeholder="Packing" type="number" />
+      <div class="modal-actions">
+        <button class="ghost-btn" onclick="closePairModal()">Hủy</button>
+        <button class="primary-btn" onclick="submitPair()">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

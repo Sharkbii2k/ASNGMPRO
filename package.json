@@ -1,0 +1,26 @@
+{
+  "name": "asn-tool-gm",
+  "version": "1.0.0",
+  "description": "ASN Tool GM - PDF to IMG, PDF to Excel, Packing manager",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.67",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "jszip": "^3.10.1",
+    "mongoose": "^8.11.0",
+    "multer": "^1.4.5-lts.1",
+    "pdfjs-dist": "^5.2.133",
+    "xlsx": "^0.18.5"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "singles": [
+    {
+      "id": "mnsywudeoyomey",
+      "item": "316478001",
+      "rev": "03",
+      "packing": 55
+    },
+    {
+      "id": "mnsywufx379oqk",
+      "item": "316702005",
+      "rev": "02",
+      "packing": 55
+    }
+  ],
+  "pairs": [],
+  "history": [
+    {
+      "id": "mnsz0gvc",
+      "type": "PDF_TO_IMG",
+      "fileName": "asn_images_1775829464962.zip",
+      "summary": "CPT: 2, OP: 0, GP: 0",
+      "createdAt": "2026-04-10T13:57:45.191Z"
+    },
+    {
+      "id": "mnsz03l4",
+      "type": "PDF_TO_EXCEL",
+      "fileName": "asn_excel_1775829447974.xlsx",
+      "summary": "2 PDF | CPT 2 | OP 0 | GP 0",
+      "createdAt": "2026-04-10T13:57:27.975Z"
+    }
+  ]
+}
